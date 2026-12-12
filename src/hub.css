@@ -1,0 +1,30 @@
+.tools {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.tools li { border-bottom: 1px solid var(--line); }
+.tools a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
+  padding: 22px 0;
+  text-decoration: none;
+}
+.tool-name { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.tool-desc { grid-column: 1; color: var(--text-2); }
+.tools a::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border-top: 1.5px solid var(--text-3);
+  border-right: 1.5px solid var(--text-3);
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+.tools a:hover .tool-name { color: var(--accent-hi); }
+.tools a:hover::after { border-color: var(--accent-hi); transform: translateX(3px) rotate(45deg); }

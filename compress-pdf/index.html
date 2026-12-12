@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compress PDF to under 3 MB | Synton Tools</title>
+  <meta name="description" content="Shrink big PDFs to under 3 MB, or any size you choose. Works on scans, photos, brochures and drawings. Runs in your browser: your files never leave your device." />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://tools.synton.in/compress-pdf/" />
+  <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
+  <meta property="og:title" content="Compress PDF | Synton Tools" />
+  <meta property="og:description" content="Shrink big PDFs to under 3 MB in your browser. Files never leave your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tools.synton.in/compress-pdf/" />
+  <script type="module" src="/src/compress-pdf/main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="mark" href="https://synton.in" aria-label="Synton home"><img src="/logo-mark.png" alt="Synton" width="480" height="205" /></a>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <span class="sep">/</span><a href="/">Tools</a>
+        <span class="sep">/</span><span aria-current="page">Compress PDF</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Compress PDF</h1>
+      <p>Make a big PDF small enough to upload or email. It works on your device, so your file is never sent anywhere.</p>
+    </section>
+
+    <section class="setup" aria-label="Settings">
+      <fieldset class="limit">
+        <legend>Size limit</legend>
+        <div class="seg" id="limit">
+          <label><input type="radio" name="limit" value="1" /><span>1 MB</span></label>
+          <label><input type="radio" name="limit" value="2" /><span>2 MB</span></label>
+          <label><input type="radio" name="limit" value="3" checked /><span>3 MB</span></label>
+          <label><input type="radio" name="limit" value="5" /><span>5 MB</span></label>
+          <label><input type="radio" name="limit" value="10" /><span>10 MB</span></label>
+          <label class="custom"><input type="radio" name="limit" value="custom" /><span>Other</span></label>
+        </div>
+        <label class="custom-field" id="customField" hidden>
+          <span class="sr-only">Custom limit in MB</span>
+          <input type="number" id="customMB" min="0.2" max="500" step="0.1" value="4" inputmode="decimal" />
+          <span>MB</span>
+        </label>
+      </fieldset>
+
+      <details class="options">
+        <summary>Options</summary>
+        <div class="options-body">
+          <label class="field">
+            <span class="field-label">Method</span>
+            <select id="route">
+              <option value="auto" selected>Automatic: pick the best method for each file</option>
+              <option value="mixed">Keep text sharp, shrink the images</option>
+              <option value="scan">Photos and colour scans</option>
+              <option value="scan-bw">Black and white scans (crisp 1-bit pages)</option>
+              <option value="text">Text and drawings (lossless first)</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="flatten" checked />
+            <span>If nothing else fits, turn pages into pictures. Text will no longer be selectable.</span>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf" multiple class="sr-only" />
+      <svg class="drop-icon" viewBox="0 0 40 48" aria-hidden="true">
+        <path d="M6 2h20l12 12v30a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M26 2v12h12" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M13 28l7 7 7-7M20 35V19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p class="drop-title">Drop PDFs here</p>
+      <label for="file" class="btn primary">Choose PDFs</label>
+      <p class="drop-note" id="engineNote">Loading the compressor in the background</p>
+    </section>
+
+    <section class="jobs" id="jobs" aria-live="polite"></section>
+
+    <section class="how">
+      <h2>How it decides</h2>
+      <p>It looks inside each PDF first, then picks a method.</p>
+      <dl>
+        <div><dt>Photos and colour scans</dt><dd>Pictures are resized and saved as JPEG at the highest resolution that still fits.</dd></div>
+        <div><dt>Black and white scans</dt><dd>Pages become crisp black and white at up to 300 dpi. Usually the smallest and sharpest result for printed documents.</dd></div>
+        <div><dt>Text with images</dt><dd>Text and lines stay sharp and searchable. Only the images are made smaller.</dd></div>
+        <div><dt>Text and drawings</dt><dd>Fonts and data are cleaned up without any loss first. Pages are only turned into pictures if you allow it and nothing else fits.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Made by <a href="https://synton.in">Synton</a>. Compression by Ghostscript.</span>
+      <nav><a href="/">All tools</a><a href="https://github.com/dhr6vv/synton-tools">Source code</a></nav>
+    </div>
+  </footer>
+
+  <dialog class="compare" id="compare">
+    <form method="dialog" class="compare-head">
+      <p class="compare-title" id="compareTitle">Page 1</p>
+      <div class="seg small" role="radiogroup" aria-label="Show">
+        <label><input type="radio" name="which" value="before" /><span>Before</span></label>
+        <label><input type="radio" name="which" value="after" checked /><span>After</span></label>
+      </div>
+      <button class="btn quiet" value="close">Close</button>
+    </form>
+    <div class="compare-body">
+      <p class="compare-wait" id="compareWait">Rendering page 1</p>
+      <canvas id="compareCanvas" class="fit"></canvas>
+    </div>
+    <p class="compare-hint">Tap the page to zoom in or out.</p>
+  </dialog>
+</body>
+</html>
