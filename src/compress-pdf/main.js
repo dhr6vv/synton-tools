@@ -65,7 +65,13 @@ function currentLimit() {
 
 const note = $('#engineNote');
 let worker;
+let restarts = 0;
 const listeners = new Map(); // job id -> handler
+
+function engineDown() {
+  note.textContent = "The compressor couldn't load. Check your connection, then reload the page.";
+  note.className = 'drop-note bad';
+}
 
 function startWorker() {
   worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
@@ -75,6 +81,7 @@ function startWorker() {
       note.className = 'drop-note ready';
       return;
     }
+    if (data.type === 'warm-failed') return engineDown();
     listeners.get(data.id)?.(data);
   };
   worker.onerror = () => {
@@ -82,6 +89,7 @@ function startWorker() {
     for (const fn of listeners.values()) fn({ type: 'failed', error: 'crash' });
     listeners.clear();
     worker.terminate();
+    if (++restarts > 3) return engineDown();
     startWorker();
   };
   worker.postMessage({ type: 'warm' });

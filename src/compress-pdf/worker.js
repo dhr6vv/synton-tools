@@ -54,8 +54,12 @@ self.onmessage = async ({ data: msg }) => {
   const { id } = msg;
   try {
     if (msg.type === 'warm') {
-      await compile();
-      self.postMessage({ type: 'ready' });
+      try {
+        await compile();
+        self.postMessage({ type: 'ready' });
+      } catch {
+        self.postMessage({ type: 'warm-failed' });
+      }
       return;
     }
     if (msg.type === 'compress') {
