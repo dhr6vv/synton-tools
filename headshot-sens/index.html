@@ -16,46 +16,55 @@
   <script type="module" src="/src/headshot-sens/main.js"></script>
 </head>
 <body class="wide">
-  <header class="bar">
-    <div class="wrap">
+  <div id="stage" data-mode="idle">
+    <canvas id="cv" aria-label="3D aim range with practice dummies"></canvas>
+
+    <header class="bar over">
       <a class="mark" href="https://synton.in" aria-label="Synton home"><img src="/logo-mark.png" alt="Synton" width="480" height="205" /></a>
       <nav class="crumbs" aria-label="Breadcrumb">
         <span class="sep">/</span><a href="/">Tools</a>
         <span class="sep">/</span><span aria-current="page">Headshot sens</span>
       </nav>
-    </div>
-  </header>
+      <div class="tools"><button class="btn quiet" id="snd">Sound on</button><button class="btn quiet" id="full">Full screen</button></div>
+    </header>
 
-  <main class="wrap">
-    <section class="intro">
+    <main id="lobby">
       <h1>Headshot sens finder</h1>
       <p>Flick to heads at five hidden sensitivities. See which one lands headshots fastest, next to the Valorant sens you use now.</p>
-    </section>
-
-    <section class="setup" aria-label="Your settings">
-      <label>Valorant sens<input id="sens" type="number" min="0.02" max="5" step="0.001" value="0.175" inputmode="decimal" /></label>
-      <label>Mouse DPI<input id="dpi" type="number" min="100" max="32000" step="50" value="1200" inputmode="numeric" /></label>
-      <label>Test length<select id="len"><option value="2">Full, 4 min</option><option value="1">Quick, 2 min</option></select></label>
-      <div class="calc"><b id="cm"></b><span id="edpi"></span></div>
+      <section class="setup" aria-label="Your settings">
+        <label>Valorant sens<input id="sens" type="number" min="0.02" max="5" step="0.001" value="0.175" inputmode="decimal" /></label>
+        <label>Mouse DPI<input id="dpi" type="number" min="100" max="32000" step="50" value="1200" inputmode="numeric" /></label>
+        <label>Test length<select id="len"><option value="2">Full, 4 min</option><option value="1">Quick, 2 min</option></select></label>
+      </section>
+      <div class="calc"><b id="cm"></b> <span id="edpi"></span></div>
       <p id="err" role="alert" hidden></p>
-    </section>
+      <p id="touch" hidden>Open this on your PC. The test needs your real mouse.</p>
+      <div class="acts"><button class="btn primary big" id="start">Start test</button><button class="btn big" id="prac">Practice</button><button class="btn quiet big" id="lastbtn" hidden>Last result <b id="lastval"></b></button></div>
+    </main>
 
-    <div id="stage">
-      <canvas id="cv" aria-label="3D aim range with practice dummies"></canvas>
-      <div id="hud"><span id="hl"></span><span id="hr"></span></div>
-      <div id="card" aria-live="polite">
-        <div><strong id="ct"></strong><p id="cp"></p></div>
-        <div class="acts"><button class="btn primary" id="go"></button><button class="btn" id="go2"></button></div>
-      </div>
+    <div id="hud" aria-hidden="true">
+      <div class="track"><i id="fill"></i></div>
+      <div class="row"><span id="hl"></span><span id="hr"></span></div>
+      <small id="hs"></small>
+      <div id="xh"><i></i><i></i><i></i><i></i></div>
+      <div id="hit"><i></i><i></i><i></i><i></i></div>
+      <div id="time"></div>
+      <div id="streak"></div>
     </div>
 
-    <section id="res" hidden>
+    <div id="card" aria-live="polite" hidden>
+      <strong id="ct"></strong><p id="cp"></p>
+      <div class="acts"><button class="btn primary big" id="go"></button><button class="btn big" id="go2"></button></div>
+    </div>
+
+    <section id="res" aria-label="Your result" hidden>
+      <div class="wrap">
       <div class="top">
         <div>
           <h2 id="rh"></h2>
           <div class="versus"><div><span>Now</span><b id="cur"></b><small id="cursub"></small></div><div class="pick"><span>Use</span><b id="num"></b><small id="sub"></small></div></div>
           <p id="why"></p>
-          <div class="acts"><button class="btn primary" id="copy">Copy sens</button><button class="btn" id="tryit">Try it in the range</button></div>
+          <div class="acts"><button class="btn primary" id="copy">Copy sens</button><button class="btn" id="tryit">Try it in the range</button><button class="btn" id="again">Test again</button><button class="btn quiet" id="back">Back</button></div>
         </div>
         <div>
           <svg id="plot" role="img" aria-label="Time per headshot at each sensitivity tested"></svg>
@@ -66,8 +75,13 @@
         <thead><tr><th>Sens</th><th>First-shot headshots</th><th>Time per headshot</th><th>First flick lands</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
-    </section>
+        </div>
+      </section>
 
+
+  </div>
+
+  <div class="wrap">
     <section class="more">
       <div>
         <h2>Get a result you can trust</h2>
@@ -77,7 +91,7 @@
           <li>Fire once you're on the head. Every miss costs you time.</li>
           <li>Run it on two or three different days and use the average.</li>
         </ol>
-        <p>To check that the range matches your game, start practice and press R. Move the mouse the exact cm/360 shown above, then press C if the turn doesn't read 360°. The range corrects itself.</p>
+        <p>To check that the range matches your game, start practice and press R. Move the mouse the exact cm/360 shown in your settings, then press C if the turn doesn't read 360°. The range corrects itself.</p>
         <p id="scale"></p>
       </div>
       <div>
@@ -86,7 +100,7 @@
         <button id="clr" class="btn" hidden>Clear runs</button>
       </div>
     </section>
-  </main>
+  </div>
 
   <footer class="foot">
     <div class="wrap">

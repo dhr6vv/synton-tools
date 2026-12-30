@@ -36,7 +36,9 @@ and its page count is checked before it's offered for download.
 `/headshot-sens/` is a small 3D aim range for Valorant players. It tests five sensitivities
 around the current one (×0.64 to ×1.56) in a shuffled, hidden order, fits a curve to the time
 per headshot, and recommends a change only when the gain is larger than the run-to-run noise.
-Turn speed uses Valorant's 0.07° per count. Runs are kept in the browser's localStorage.
+Turn speed uses Valorant's 0.07° per count.
+The page is the game screen: `scene.js` draws the range with three.js, and `main.js` owns aim, timing
+and scoring. Runs are kept in the browser's localStorage.
 
 ## Develop
 
