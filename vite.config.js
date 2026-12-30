@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         compress: resolve(import.meta.dirname, 'compress-pdf/index.html'),
+        headshot: resolve(import.meta.dirname, 'headshot-sens/index.html'),
       },
     },
   },
